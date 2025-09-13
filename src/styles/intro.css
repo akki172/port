@@ -1,0 +1,230 @@
+/* Intro Section with Animated Background and Floating Circles */
+.intro-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 4rem 2rem;
+  background: linear-gradient(
+      to bottom right,
+      rgba(190, 240, 223, 0.9),
+      rgba(219, 238, 231, 0.9)
+    ),
+    url('https://www.transparenttextures.com/patterns/cubes.png'); /* Subtle texture */
+  background-size: cover;
+  position: relative;
+  overflow: hidden;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.intro-section::before,
+.intro-section::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.15);
+  animation: floatBubble 12s infinite ease-in-out;
+  z-index: 0;
+}
+
+.intro-section::before {
+  width: 200px;
+  height: 200px;
+  top: -50px;
+  left: -50px;
+}
+
+.intro-section::after {
+  width: 300px;
+  height: 300px;
+  bottom: -100px;
+  right: -100px;
+  animation-delay: 4s;
+}
+
+@keyframes floatBubble {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+/* Layout */
+.intro-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* Name Styling */
+.name-highlight {
+  display: inline-block;
+}
+
+.name-part {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.name-part.first {
+  color: #3b82f6;
+  text-shadow: 2px 2px 4px rgba(59, 130, 246, 0.2);
+  animation: float 3s ease-in-out infinite;
+}
+
+.name-part.middle {
+  color: #e988c2;
+  transform: rotate(-2deg);
+  animation: colorShift 4s ease-in-out infinite alternate;
+}
+
+.name-part.last {
+  color: #b8e3ef;
+  font-weight: 800;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes colorShift {
+  0% { color: #82dcbe; }
+  50% { color: #8b5cf6; }
+  100% { color: #abdcbf; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Profile Image Styling */
+.profile-image-container {
+  width: 340px;
+  height: 350px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.profile-circle {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #3b82f6;
+  box-shadow: 0 5px 20px rgba(59, 130, 246, 0.3);
+  transition: all 0.3s ease;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+  }
+  to {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  }
+}
+
+/* Intro Text & CTA */
+.intro-title {
+  font-size: 3rem;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.intro-subtitle {
+  font-size: 1.5rem;
+  color: #64748b;
+  margin-bottom: 2rem;
+}
+
+.intro-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 3rem;
+  max-width: 90%;
+}
+
+.intro-cta {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.btn {
+  padding: 0.8rem 1.8rem;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: #3b82f6;
+  border: 2px solid #3b82f6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .intro-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .profile-image-container {
+    order: -1;
+    margin-bottom: 2rem;
+  }
+
+  .intro-text {
+    max-width: 100%;
+  }
+
+  .intro-cta {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .intro-title {
+    font-size: 2.2rem;
+  }
+
+  .intro-cta {
+    flex-direction: column;
+  }
+
+  .profile-image-container {
+    width: 180px;
+    height: 180px;
+  }
+}
